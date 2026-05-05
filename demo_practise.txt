@@ -1,0 +1,106 @@
+docker ps
+docker images
+docker pull nginx:latest
+docker run --name test -d -p 8080:80 nginx:latest
+docker stop test
+docker rm test
+docker ps -a
+docker exec -it --- /bin/bash
+docker build -t test:1.0 .
+docker run -d --name web1 -p 8080:80 test:1.0
+docker rmi test:1.0
+docker run -d -e MYSQL_ROOT_PASSWORD=1234 MySQL
+docker run -it python
+docker run -dit ubuntu
+docker exec -it --- /bin/bash
+docker stop ---
+docker run --name c1 nginx
+docker run --name c2 nginx
+docker container prune
+docker run -dit --name t1 nginx
+docker inspect ---
+docker run --name <name> <image> -> docker run -it --name myubuntu ubuntu
+docker rename old-- new--
+
+networking
+docker run -it --network custom -name busybox1 busybox
+docker run -it --network custom -name busybox2 busybox
+ping ip
+
+
+volume
+docker volume create myvol
+docker volume ls
+docker volume inspect myvol
+docker volume rm myvol
+docker volume prune
+
+docker pull mysql:8
+docker volume create mysql-data
+docker run -d --name my-MySQL
+-e MYSQL_ROOT_PASSWORD=root123
+-e MYSQL_DATABASE=cdac
+-v mysql-data:/var/lib/MySQL
+-p 3306:3306
+mysql:8
+
+docker exec -it my-MySQL MySQL -uroot -p
+
+docker stop my-MySQL
+docker rm my-MySQL
+create another without database
+
+nginx-
+docker run -p 8080:80 --name another_nginx -v ${PWD}/webpages:/usr/share/nginx/html:ro -d nginx
+
+
+
+Dockerfile
+FROM python:3.9-slim-buster
+WORKDIR /app
+COPY hello.py /app
+CMD ["python", "hello.py"]
+
+docker login
+docker tag my-hello-python dockerhubid/my-hello-python:1.0
+docker push dockerhubid/my-hello-python:1.0
+
+java - OpenJDK:17
+javac for run
+
+c-
+gcc:latest
+run gcc -o user_input user_input.c
+cmd - ["./user_input"]
+
+
+tar-
+docker save my-ditiss-c -o cprogram.tar
+
+
+docker compose -
+yaml-
+services:
+	web:
+		image:nginx
+		ports:
+			-"8080:80"
+	db:
+		image:mysql:8
+		container_name:my-mysql
+		environment:
+			MYSQL_ROOT_PASSWORD:root123
+			MYSQL_DATABASE:cdac
+		volumes:
+			-mysql-data:/var/lib/MySQL
+
+docker compose up
+docker compose down
+
+
+swarm-
+docker info
+docker swarm init
+docker node ls
+
+
